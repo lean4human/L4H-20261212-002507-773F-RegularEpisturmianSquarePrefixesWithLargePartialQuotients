@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The next hypothesis excludes alphabets with fewer than two active letters, as in Definition Three dot Four.",
+      "clause": "finite-alphabet",
+      "conclusion": "The conclusion compares letters for exact equality, so any bijective renaming preserves every square prefix.",
+      "definitions": "Fin d names the active letters, sequences on natural indices are infinite words, and lists are finite words.",
+      "dependencies": "Section Two gives the finite alphabet and word conventions. Section Three uses a numbered alphabet.",
+      "hypotheses": "Regularity gives exactly d active letters. Extra unused letters in a larger ambient alphabet can be erased.",
+      "nonvacuity": "Binary alternating directive blocks of length three and their standard word give a valid instance.",
+      "quantifiers": "The outer universal binders range over every finite alphabet size and all word and block data over that size.",
+      "scope_and_credit": "This choice of names implements Peltomäki’s word domains and preserves all regular episturmian words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first block starts at index zero. Blocks of length one are allowed, and no uniform upper bound is imposed.",
+      "clause": "partial-quotient-blocks",
+      "conclusion": "The segment intervals partition the directive indices and identify the maximal constant-letter blocks uniquely.",
+      "definitions": "The start at zero and the cumulative recurrence are the zero-based version of the block sums in Section Three dot One.",
+      "dependencies": "The maximality argument uses pairwise distinct letters and periodicity from the regularity clause.",
+      "hypotheses": "Positivity makes starts strictly increasing and unbounded. Regularity makes adjacent block letters distinct.",
+      "nonvacuity": "A positive length sequence and a cycle of distinct letters define a directive at every natural index.",
+      "quantifiers": "Every block has a positive natural length and the segment letter equality covers every offset below that length.",
+      "scope_and_credit": "This is Peltomäki’s Equation Two and the positive partial quotient convention on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Period two is included. A constant directive or a cycle with repeated letters fails the paper’s definition.",
+      "clause": "regularity",
+      "conclusion": "These conditions identify exactly the regular directives, with a bijective renaming to the finite type if needed.",
+      "definitions": "A period of d repeats the given ordered cycle starting at the first block. Injectivity makes its d letters distinct.",
+      "dependencies": "The period refers to the sequence of block letters as specified in Definition Three dot Four on page seven.",
+      "hypotheses": "The lower bound of two ensures the last letter and the first letter of a cycle are distinct at the join.",
+      "nonvacuity": "Listing every element of the finite alphabet once and repeating that list supplies a cycle for each allowed size.",
+      "quantifiers": "The prefix injectivity condition compares all pairs of indices in the first cycle. The periodicity condition covers every block index.",
+      "scope_and_credit": "Peltomäki defines regularity on the directive. This clause leaves the positive block lengths free.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean starts the central words at index zero, while the paper starts at one. The first closure has exactly one letter.",
+      "clause": "palindromic-closure",
+      "conclusion": "A shortest palindromic extension is unique because the added suffix is forced by reflection of the seed, so the recurrence specifies the paper’s standard limit.",
+      "definitions": "The seed appends the next directive letter to the central word. Reversal equality and the prefix witness describe the right palindromic closure.",
+      "dependencies": "Sections Two and Three define reversals, prefixes, concatenation and the iterative shortest palindromic closure.",
+      "hypotheses": "The initial central word is empty. Each closure extends its seed and strictly increases the length.",
+      "nonvacuity": "The seed followed by its reversal is a palindromic candidate, so a shortest extension exists at every step.",
+      "quantifiers": "At every letter position, minimality compares the selected palindromic extension with every palindromic candidate extending the same seed.",
+      "scope_and_credit": "This is the construction of the standard episturmian word used by Peltomäki on pages four and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty finite word occurs on both sides. A factor occurring later in the word remains valid.",
+      "clause": "factor-language",
+      "conclusion": "The union of the central-word factor languages equals the language of the limit, including factors at arbitrary finite positions.",
+      "definitions": "A position and a length index specify a contiguous slice of t. A middle list in a concatenation specifies a central-word factor.",
+      "dependencies": "This uses the palindromic closure clause together with the paper’s definition of factor in Section Two.",
+      "hypotheses": "The central words are nested prefixes of unbounded length, and t ranges over all words with the resulting language.",
+      "nonvacuity": "The standard limit itself shares this language. The hypothesis also admits every other word with that language.",
+      "quantifiers": "For every finite list, the two existential descriptions are equivalent, so language inclusion holds in both directions.",
+      "scope_and_credit": "Section Three uses equality of languages to define all episturmian words sharing the directive, including nonstandard words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A limit superior of exactly three and an infinite limit superior are both included, even when smaller values recur.",
+      "clause": "limsup-threshold",
+      "conclusion": "This is the antecedent of the frozen implication. The arbitrarily long square prefixes are the consequent.",
+      "definitions": "For integer partial quotients the limit superior is at least three exactly when the indices reaching three are unbounded.",
+      "dependencies": "The argument uses the discreteness of the natural numbers and the block-index identification of Equation Two.",
+      "hypotheses": "If those indices were bounded then the partial quotients would eventually be at most two. An index can equal the chosen cutoff.",
+      "nonvacuity": "Taking all partial quotients equal to three meets the condition, as do sparse occurrences of three with arbitrary cutoff.",
+      "quantifiers": "For each natural cutoff there is a block at or beyond it whose partial quotient is at least three.",
+      "scope_and_credit": "This is the numerical hypothesis in Peltomäki’s first conjectural sentence after Corollary Six dot Thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero bound yields a nonempty square. Replacing bound by one less than a positive threshold reconciles the two presentations.",
+      "clause": "square-prefixes",
+      "conclusion": "Infinitely many square prefixes are equivalent to unbounded half lengths because each length determines at most one prefix of a fixed infinite word.",
+      "definitions": "Position zero begins the first half, and the second half starts at the half length. Their equality is exact concatenation of the same word.",
+      "dependencies": "The word and prefix conventions are in Section Two. Definition Six dot Two also singles out powers beginning at the first letter.",
+      "hypotheses": "The length is positive because it exceeds a natural bound, and the comparison requires neither primitivity nor any choice of shift.",
+      "nonvacuity": "This is a genuine existence condition at every length bound, with the square starting at the first letter of the given word.",
+      "quantifiers": "For every natural bound there is a strictly longer half, and every letter index below that half length is compared.",
+      "scope_and_credit": "This is the first conjecture after Corollary Six dot Thirteen. The separate Tribonacci assertion requires a different directive.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "afba65510bbfb118c773133a9c81894d6a23340e83d5f68edcbc7c4e44906b11",
+  "repository": "lean4human/L4H-20261212-002507-773F-RegularEpisturmianSquarePrefixesWithLargePartialQuotients",
+  "reviewer_operation": "site-review-HZPiL2CJT6TpPnubtwmUDkgMMMPD9YQA-tOsrKJf9i0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Peltomäki’s first conjectural sentence on page forty is the full target. We compared the finite word conventions, equation for the block decomposition, definition of regularity and definition by equal languages with the frozen README and Target. The natural cutoff condition captures the full extended limit superior threshold. The conclusion uses equality of the consecutive halves at the origin for arbitrarily large half lengths. Each required part is anchored in both frozen files. The neighboring Tribonacci conjecture has an independent directive and its own original sentence.",
+  "source_digest": "9dbe1c7b3b87faec4d4ef2a2346fe319fe5b937dd44325728ca0cb14bc283087",
+  "target_id": "proposition"
+}

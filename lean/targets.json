@@ -24,6 +24,30 @@
           "value": "这一猜想检验部分商反复达到给定阈值时，同一规则指令词下的每个词是否都从首字母起出现长度任意大的精确平方。"
         }
       },
+      "review": {
+        "boundary_cases": "The period may be two, individual partial quotients may be one, and a limit superior of exactly three or infinity is permitted. A square root has positive length and the prefix begins at index zero.",
+        "correspondence": {
+          "conclusion": "For each bound the first two blocks of some equal length exceeding that bound coincide letter by letter, yielding an arbitrarily long exact square prefix.",
+          "correspondence": "Finite alphabets are renamed to Fin d. Zero-based indexing shifts the letter and block positions by one. A language equivalence ranges over all finite lists, and the unbounded cutoff and length conditions keep both original quantifiers.",
+          "definitions": "Sections Two and Three define words, factors and the standard word by iterative palindromic closure. Equation Two defines the partial quotients and Definition Three dot Four gives regularity.",
+          "hypotheses": "The directive has a cycle of at least two distinct block letters, positive maximal block lengths, and arbitrarily late lengths at least three. The infinite word has the language of the corresponding standard word.",
+          "reviewer": "site-review-HZPiL2CJT6TpPnubtwmUDkgMMMPD9YQA-tOsrKJf9i0",
+          "scope": "The frozen statement is the first conjecture of the paragraph. The next sentence poses the independent Tribonacci question. The Diophantine exponent theorem and the finiteness conjecture concern other conclusions.",
+          "source_statement": "The first conjectural sentence after Corollary Six dot Thirteen on page forty asks for infinitely many square prefixes of every regular episturmian word when the partial quotient limit superior is at least three."
+        },
+        "dependencies": "The only Lean import is Mathlib. The target spells out the word model rather than introducing an assumption about a numerical exponent or importing an upstream result.",
+        "domains": "The alphabet consists of the finitely many letters of the regular cycle. Words are one-sided infinite sequences or finite lists, and indices and lengths are natural numbers.",
+        "evidence": {
+          "audit_sha256": "8b3c5d4d8450b72afc30acb97766c2bce4913edfcb8b304d7088a71971f904dc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "afba65510bbfb118c773133a9c81894d6a23340e83d5f68edcbc7c4e44906b11"
+        },
+        "nonvacuity": "Alternate two letters in blocks of length three and take the corresponding standard word. Positive block lengths cover all positions, palindromic closures grow without bound, and the standard word satisfies the language assumption.",
+        "preparer": "site-publication-f04a43e87e3aeb0d435714b9c07086988e80edd9",
+        "reviewer": "site-review-HZPiL2CJT6TpPnubtwmUDkgMMMPD9YQA-tOsrKJf9i0",
+        "source_sha256": "9dbe1c7b3b87faec4d4ef2a2346fe319fe5b937dd44325728ca0cb14bc283087",
+        "target_digest": "1635902fa8dbba78a1a6729fe3796c25798ee1a8183bda5d801d2c420d832320"
+      },
       "source": {
         "authors": [
           "Jarkko Peltomäki"
@@ -34,7 +58,7 @@
         "revision": "f04a43e87e3aeb0d435714b9c07086988e80edd9",
         "sha256": "9dbe1c7b3b87faec4d4ef2a2346fe319fe5b937dd44325728ca0cb14bc283087"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1635902fa8dbba78a1a6729fe3796c25798ee1a8183bda5d801d2c420d832320"
     }
   }
