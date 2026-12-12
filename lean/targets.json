@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-002507-773F-RegularEpisturmianSquarePrefixesWithLargePartialQuotients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $t$ be any regular episturmian word with directive word $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$. Suppose that $\\limsup_{k\\to\\infty} a_k\\ge 3$, allowing an infinite limit superior. Must $t$ have infinitely many square prefixes? Equivalently, must there be, for every $N\\ge 1$, a nonempty finite word $v$ with $|v|\\ge N$ for which $vv$ is a prefix of $t$?",
+          "title": "Square prefixes of regular episturmian words with partial quotients at least three infinitely often",
+          "value": "The conjecture asks whether partial quotients reaching the threshold infinitely often force exact repetitions of arbitrarily large length at the first letter of every word with that regular directive."
+        },
+        "zh": {
+          "statement": "设 $t$ 为任意具有指令词 $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$ 的规则上斯图姆词。若 $\\limsup_{k\\to\\infty}a_k\\ge 3$，其中上极限允许为无穷，$t$ 是否必有无穷多个平方前缀？等价地，对每个 $N\\ge 1$，是否都存在非空有限词 $v$，使得 $|v|\\ge N$ 且 $vv$ 是 $t$ 的前缀？",
+          "title": "部分商无穷多次至少为三的规则上斯图姆词的平方前缀",
+          "value": "这一猜想检验部分商反复达到给定阈值时，同一规则指令词下的每个词是否都从首字母起出现长度任意大的精确平方。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jarkko Peltomäki"
+        ],
+        "locator": "Page forty, first conjectural assertion in the paragraph immediately after Corollary Six dot Thirteen",
+        "path": "README.md",
+        "prior_credit": "Peltomäki posed this conjecture after giving an example with finitely many square prefixes. He credits Amy Glen for arbitrarily long square prefixes in all Sturmian words and all regular epistandard words. Peltomäki's earlier theorem gives a lower bound for the Diophantine exponent under the same partial quotient condition.",
+        "revision": "f04a43e87e3aeb0d435714b9c07086988e80edd9",
+        "sha256": "9dbe1c7b3b87faec4d4ef2a2346fe319fe5b937dd44325728ca0cb14bc283087"
+      },
+      "state": "preparing",
+      "target_digest": "1635902fa8dbba78a1a6729fe3796c25798ee1a8183bda5d801d2c420d832320"
+    }
+  }
 }
