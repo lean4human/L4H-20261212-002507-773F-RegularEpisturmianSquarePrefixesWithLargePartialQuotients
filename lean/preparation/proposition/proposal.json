@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All words are over a common finite alphabet.",
+      "id": "finite-alphabet",
+      "lean_fragment": "  ∀ (d : ℕ) (blockLetter : ℕ → Fin d) (partialQuotient blockStart : ℕ → ℕ)\n      (directive t : ℕ → Fin d) (central : ℕ → List (Fin d)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The partial quotients $a_k$ are the positive lengths of the maximal constant-letter blocks of $\\Delta$.",
+      "id": "partial-quotient-blocks",
+      "lean_fragment": "    (∀ k : ℕ, 0 < partialQuotient k) →\n    blockStart 0 = 0 →\n    (∀ k : ℕ, blockStart (k + 1) = blockStart k + partialQuotient k) →\n    (∀ k j : ℕ, j < partialQuotient k →\n      directive (blockStart k + j) = blockLetter k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Regularity means that $x_1x_2\\cdots=(x_1\\cdots x_d)^\\omega$ for some $d\\ge 2$, with $x_1,\\ldots,x_d$ pairwise distinct. Thus the block letters cycle from the first block.",
+      "id": "regularity",
+      "lean_fragment": "    2 ≤ d →\n    Function.Injective (fun i : Fin d => blockLetter i.val) →\n    (∀ k : ℕ, blockLetter (k + d) = blockLetter k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To form $c_\\Delta$, start with the empty word $u_1$ and take the limit of $u_{j+1}=(u_jy_j)^{(+)}$, where $w^{(+)}$ is the shortest palindrome with prefix $w$.",
+      "id": "palindromic-closure",
+      "lean_fragment": "    central 0 = [] →\n    (∀ k : ℕ,\n      let seed := central k ++ [directive k]\n      (∃ tailWord : List (Fin d), central (k + 1) = seed ++ tailWord) ∧\n        (central (k + 1)).reverse = central (k + 1) ∧\n        (∀ candidate : List (Fin d),\n          candidate.reverse = candidate →\n          (∃ tailWord : List (Fin d), candidate = seed ++ tailWord) →\n          (central (k + 1)).length ≤ candidate.length)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word with directive $\\Delta=y_1y_2\\cdots$ is episturmian if it has the same set of finite contiguous factors as the standard word $c_\\Delta$.",
+      "id": "factor-language",
+      "lean_fragment": "    (∀ v : List (Fin d),\n      (∃ pos : ℕ, v = List.ofFn (fun i : Fin v.length => t (pos + i.val))) ↔\n        (∃ (k : ℕ) (beforeFactor afterFactor : List (Fin d)),\n          central k = beforeFactor ++ v ++ afterFactor)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Because the $a_k$ are integers, the limit superior hypothesis means that $a_k\\ge 3$ for infinitely many $k$.",
+      "id": "limsup-threshold",
+      "lean_fragment": "    (∀ threshold : ℕ, ∃ k : ℕ, threshold ≤ k ∧ 3 ≤ partialQuotient k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $t$ have infinitely many square prefixes? Equivalently, must there be, for every $N\\ge 1$, a nonempty finite word $v$ with $|v|\\ge N$ for which $vv$ is a prefix of $t$?",
+      "id": "square-prefixes",
+      "lean_fragment": "    ∀ bound : ℕ, ∃ halfLength : ℕ, bound < halfLength ∧\n      ∀ i : ℕ, i < halfLength → t i = t (halfLength + i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f04a43e87e3aeb0d435714b9c07086988e80edd9",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement spells out the regular directive and its standard word, then asks for exact repetition from the first letter with an arbitrarily long repeated block.",
+      "credit": "Jarkko Peltomäki proposed this conjecture immediately after Corollary Six dot Thirteen. He cites Amy Glen for square prefixes in Sturmian and regular standard episturmian words and gives a Diophantine exponent bound in Theorem Six dot Eight.",
+      "motivation": "Peltomäki exhibited an episturmian word with only finitely many square prefixes. This conjecture asks whether having infinitely many partial quotients of at least three forces arbitrarily long square prefixes for every word sharing a regular directive.",
+      "statement": "Let $t$ be any regular episturmian word with directive word $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$. Suppose that $\\limsup_{k\\to\\infty} a_k\\ge 3$, allowing an infinite limit superior. Must $t$ have infinitely many square prefixes? Equivalently, must there be, for every $N\\ge 1$, a nonempty finite word $v$ with $|v|\\ge N$ for which $vv$ is a prefix of $t$?",
+      "title": "Square prefixes of regular episturmian words with partial quotients at least three infinitely often"
+    },
+    "zh": {
+      "contribution": "形式化陈述写明规则指令词及其对应标准词的构造，并要求重复块从首字母起精确重复，且长度可以任意大。",
+      "credit": "Jarkko Peltomäki 在推论六点十三之后提出该猜想。他引用 Amy Glen 关于斯图姆词及规则标准上斯图姆词的平方前缀结果，并在定理六点八给出了丢番图指数的下界。",
+      "motivation": "Peltomäki 给出了只有有限个平方前缀的上斯图姆词。这个猜想问，无穷多项部分商至少为三时，共享同一规则指令词的每个词是否都具有任意长的平方前缀。",
+      "statement": "设 $t$ 为任意具有指令词 $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$ 的规则上斯图姆词。若 $\\limsup_{k\\to\\infty}a_k\\ge 3$，其中上极限允许为无穷，$t$ 是否必有无穷多个平方前缀？等价地，对每个 $N\\ge 1$，是否都存在非空有限词 $v$，使得 $|v|\\ge N$ 且 $vv$ 是 $t$ 的前缀？",
+      "title": "部分商无穷多次至少为三的规则上斯图姆词的平方前缀"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-002507-773F-RegularEpisturmianSquarePrefixesWithLargePartialQuotients",
+  "review_scope": {
+    "boundary_cases": "The period may be two, individual partial quotients may be one, and a limit superior of exactly three or infinity is permitted. A square root has positive length and the prefix begins at index zero.",
+    "correspondence": {
+      "conclusion": "For each bound the first two blocks of some equal length exceeding that bound coincide letter by letter, yielding an arbitrarily long exact square prefix.",
+      "correspondence": "Finite alphabets are renamed to Fin d. Zero-based indexing shifts the letter and block positions by one. A language equivalence ranges over all finite lists, and the unbounded cutoff and length conditions keep both original quantifiers.",
+      "definitions": "Sections Two and Three define words, factors and the standard word by iterative palindromic closure. Equation Two defines the partial quotients and Definition Three dot Four gives regularity.",
+      "hypotheses": "The directive has a cycle of at least two distinct block letters, positive maximal block lengths, and arbitrarily late lengths at least three. The infinite word has the language of the corresponding standard word.",
+      "reviewer": "site-review-HZPiL2CJT6TpPnubtwmUDkgMMMPD9YQA-tOsrKJf9i0",
+      "scope": "The frozen statement is the first conjecture of the paragraph. The next sentence poses the independent Tribonacci question. The Diophantine exponent theorem and the finiteness conjecture concern other conclusions.",
+      "source_statement": "The first conjectural sentence after Corollary Six dot Thirteen on page forty asks for infinitely many square prefixes of every regular episturmian word when the partial quotient limit superior is at least three."
+    },
+    "dependencies": "The only Lean import is Mathlib. The target spells out the word model rather than introducing an assumption about a numerical exponent or importing an upstream result.",
+    "domains": "The alphabet consists of the finitely many letters of the regular cycle. Words are one-sided infinite sequences or finite lists, and indices and lengths are natural numbers.",
+    "nonvacuity": "Alternate two letters in blocks of length three and take the corresponding standard word. Positive block lengths cover all positions, palindromic closures grow without bound, and the standard word satisfies the language assumption.",
+    "preparer": "site-publication-f04a43e87e3aeb0d435714b9c07086988e80edd9",
+    "reviewer": "site-review-HZPiL2CJT6TpPnubtwmUDkgMMMPD9YQA-tOsrKJf9i0",
+    "source_sha256": "9dbe1c7b3b87faec4d4ef2a2346fe319fe5b937dd44325728ca0cb14bc283087",
+    "target_digest": "1635902fa8dbba78a1a6729fe3796c25798ee1a8183bda5d801d2c420d832320"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarkko Peltomäki"
+    ],
+    "locator": "Page forty, first conjectural assertion in the paragraph immediately after Corollary Six dot Thirteen",
+    "path": "README.md",
+    "prior_credit": "Peltomäki posed this conjecture after giving an example with finitely many square prefixes. He credits Amy Glen for arbitrarily long square prefixes in all Sturmian words and all regular epistandard words. Peltomäki's earlier theorem gives a lower bound for the Diophantine exponent under the same partial quotient condition.",
+    "revision": "f04a43e87e3aeb0d435714b9c07086988e80edd9",
+    "sha256": "9dbe1c7b3b87faec4d4ef2a2346fe319fe5b937dd44325728ca0cb14bc283087"
+  },
+  "source_digest": "9dbe1c7b3b87faec4d4ef2a2346fe319fe5b937dd44325728ca0cb14bc283087",
+  "sources": {
+    "README.md": {
+      "sha256": "9dbe1c7b3b87faec4d4ef2a2346fe319fe5b937dd44325728ca0cb14bc283087"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (blockLetter : ℕ → Fin d) (partialQuotient blockStart : ℕ → ℕ)\n      (directive t : ℕ → Fin d) (central : ℕ → List (Fin d)),\n    2 ≤ d →\n    Function.Injective (fun i : Fin d => blockLetter i.val) →\n    (∀ k : ℕ, blockLetter (k + d) = blockLetter k) →\n    (∀ k : ℕ, 0 < partialQuotient k) →\n    blockStart 0 = 0 →\n    (∀ k : ℕ, blockStart (k + 1) = blockStart k + partialQuotient k) →\n    (∀ k j : ℕ, j < partialQuotient k →\n      directive (blockStart k + j) = blockLetter k) →\n    central 0 = [] →\n    (∀ k : ℕ,\n      let seed := central k ++ [directive k]\n      (∃ tailWord : List (Fin d), central (k + 1) = seed ++ tailWord) ∧\n        (central (k + 1)).reverse = central (k + 1) ∧\n        (∀ candidate : List (Fin d),\n          candidate.reverse = candidate →\n          (∃ tailWord : List (Fin d), candidate = seed ++ tailWord) →\n          (central (k + 1)).length ≤ candidate.length)) →\n    (∀ v : List (Fin d),\n      (∃ pos : ℕ, v = List.ofFn (fun i : Fin v.length => t (pos + i.val))) ↔\n        (∃ (k : ℕ) (beforeFactor afterFactor : List (Fin d)),\n          central k = beforeFactor ++ v ++ afterFactor)) →\n    (∀ threshold : ℕ, ∃ k : ℕ, threshold ≤ k ∧ 3 ≤ partialQuotient k) →\n    ∀ bound : ℕ, ∃ halfLength : ℕ, bound < halfLength ∧\n      ∀ i : ℕ, i < halfLength → t i = t (halfLength + i)\n",
+    "state": "preparing",
+    "target_digest": "1635902fa8dbba78a1a6729fe3796c25798ee1a8183bda5d801d2c420d832320"
+  },
+  "target_id": "proposition"
+}
